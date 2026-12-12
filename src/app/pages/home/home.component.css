@@ -1,33 +1,95 @@
 .home-hero {
   position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at top left, rgba(223, 197, 173, 0.42), transparent 32%),
-    linear-gradient(135deg, #2a1d17 0%, #6d4d3a 46%, #d8c4af 100%);
-  color: #fff7f0;
-  padding: 5rem 0 4rem;
+  isolation: isolate;
+  background: #30221b;
+  padding: clamp(5rem, 9vw, 10rem) 0;
 }
 
-.hero-layer {
+.home-hero img {
   position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(24, 15, 11, 0.72), rgba(24, 15, 11, 0.42)),
-    url('/assets/teachers/arieta/gallery-8.jpg') center 34% / cover no-repeat;
-  opacity: 0.9;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: 74%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 57%;
+  mask-image: linear-gradient(to right, transparent, #0009 28%, black 55%);
 }
 
-.hero-shell {
-  position: relative;
-  z-index: 1;
+.home-hero h1 {
+  color: #fffaf3;
+  font-size: clamp(3.8rem, 6.65vw, 6.6rem);
+  line-height: .99;
+  font-weight: 500;
+}
+
+.home-hero em { color: #f0caa8; }
+
+.home-hero p {
+  max-width: 25rem;
+  text-wrap: balance;
+  font-size: 1.12rem;
+  color: #fff7ee;
+  margin: 1.6rem 0 2rem;
+}
+
+.hero-actions { display: flex; gap: .85rem; flex-wrap: wrap; }
+.hero-actions a { font-size: .93rem; }
+.hero-actions .btn-primary {
+  background: #f5dcc3;
+  color: var(--ink-900);
+  gap: .9rem;
+  box-shadow: none;
+}
+
+.hero-actions span { font-size: 1.35rem; line-height: 1; }
+.hero-actions .btn-secondary { background: #25150d55; color: white; border-color: #ffffffab; }
+.hero-actions a:hover { background: white; color: var(--ink-900); }
+
+.hero-notes {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
-  gap: 2rem;
-  align-items: end;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  padding-block: 2.4rem;
 }
 
-.hero-copy {
-  max-width: 760px;
+.hero-notes div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1rem;
+  padding-inline: 2vw;
+}
+
+.hero-notes div + div { border-left: 1px solid var(--sand-300); }
+.hero-notes svg {
+  width: 36px;
+  grid-row: span 2;
+  stroke: var(--clay-600);
+  stroke-width: 1.4;
+  fill: none;
+  stroke-linecap: round;
+}
+.hero-notes span { font: 600 1.55rem/1.3 'Cormorant Garamond', serif; }
+.hero-notes strong { font-size: .9rem; font-weight: 500; color: var(--text-medium); }
+
+@media (max-width: 900px) {
+  .hero-notes { grid-template-columns: 1fr; gap: 1.4rem; padding-block: 2rem; }
+  .hero-notes div + div { border: none; }
+  .home-hero img { width: 85%; }
+}
+
+@media (max-width: 720px) {
+  .home-hero { padding: 3rem 0 62vw; }
+  .home-hero img {
+    inset: auto 0 0;
+    width: 100%;
+    height: 83vw;
+    mask-image: linear-gradient(transparent, black 48%);
+  }
+  .home-hero h1 { font-size: 11.5vw; }
+  .home-hero p { font-size: 1rem; margin: 1rem 0 1.5rem; }
+  .hero-actions { gap: .5rem; }
+  .hero-actions a { padding: .7rem; font-size: .82rem; flex: auto; min-height: 46px; }
+  .hero-actions .btn-primary { gap: .3rem; }
 }
 
 .eyebrow {
@@ -38,93 +100,11 @@
   color: #7c5c49;
 }
 
-.home-hero .eyebrow {
-  color: rgba(255, 241, 230, 0.88);
-}
-
-.home-hero h1 {
-  max-width: 12ch;
-  margin-bottom: 1.1rem;
-  font-size: clamp(3.4rem, 8vw, 6.6rem);
-  line-height: 0.95;
-  color: #fff6ee;
-  text-shadow: 0 10px 30px rgba(18, 10, 7, 0.28);
-}
-
-.hero-text {
-  max-width: 34rem;
-  font-size: 1.15rem;
-  line-height: 1.8;
-  color: rgba(255, 243, 235, 0.96);
-  text-shadow: 0 6px 18px rgba(18, 10, 7, 0.24);
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.9rem;
-  margin: 2rem 0;
-}
-
-.hero-notes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-
-.hero-notes div {
-  padding: 1rem 1.1rem;
-  border: 1px solid rgba(255, 241, 232, 0.2);
-  border-radius: 20px;
-  background: rgba(46, 29, 20, 0.34);
-  backdrop-filter: blur(12px);
-}
-
-.hero-notes span {
-  display: block;
-  margin-bottom: 0.35rem;
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(255, 241, 230, 0.72);
-}
-
-.hero-notes strong {
-  font-size: 0.96rem;
-  font-weight: 600;
-  color: #fff7f0;
-}
-
-.hero-card {
-  overflow: hidden;
-  border: 1px solid rgba(255, 240, 230, 0.16);
-  border-radius: 30px;
-  background: rgba(52, 34, 25, 0.5);
-  box-shadow: 0 28px 80px rgba(17, 11, 8, 0.28);
-  backdrop-filter: blur(10px);
-}
-
-.hero-card img {
-  display: block;
-  width: 100%;
-  height: 420px;
-  object-fit: cover;
-  object-position: center 42%;
-}
-
-.hero-card-copy {
-  padding: 1.25rem 1.3rem 1.45rem;
-}
-
 .card-kicker {
   margin-bottom: 0.45rem;
   font-size: 0.82rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-}
-
-.hero-card .card-kicker {
-  color: #ffe7d4;
 }
 
 .offering-card .card-kicker,
@@ -135,18 +115,6 @@
 .cta-panel .eyebrow,
 .testimonials-heading .eyebrow {
   color: #8a6249;
-}
-
-.hero-card-copy h2 {
-  margin-bottom: 0.65rem;
-  font-size: 2rem;
-  line-height: 1.05;
-  color: #fffaf6;
-}
-
-.hero-card-copy p {
-  margin: 0;
-  color: rgba(255, 241, 232, 0.9);
 }
 
 .home-intro {
@@ -167,14 +135,18 @@
 
 .local-proof-card {
   border: 1px solid #eadac6;
-  border-radius: 28px;
+  border-radius: 16px;
   background: #fffdf9;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   padding: 2rem;
-  box-shadow: 0 18px 45px rgba(57, 38, 24, 0.08);
 }
 
+.local-proof-card a { margin-top: auto; }
+
 .local-proof-card h2 {
-  max-width: 13ch;
+  max-width: 18ch;
   margin-bottom: 0.9rem;
 }
 
@@ -189,7 +161,7 @@
 }
 
 .intro-block {
-  border-radius: 28px;
+  border-radius: 16px;
   padding: 2rem;
 }
 
@@ -203,12 +175,12 @@
 .rhythm-copy h2,
 .retreat-copy h2,
 .cta-panel h2 {
-  max-width: 12ch;
+  max-width: 20ch;
 }
 
 .quote-block {
   display: flex;
-  align-items: end;
+  align-items: center;
   background: linear-gradient(160deg, #4b3427, #2d1e18);
   color: #f8ede4;
 }
@@ -233,14 +205,16 @@
   margin-bottom: 2rem;
 }
 
+.section-heading .eyebrow { grid-column: 1 / -1; margin: 0; }
+
 .section-heading p:last-child {
   max-width: 34rem;
-  margin-left: auto;
+  margin: 0 auto 0 0;
 }
 
 .offerings-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.1rem;
 }
 
@@ -251,18 +225,23 @@
   min-height: 340px;
   overflow: hidden;
   border: 1px solid #eadccb;
-  border-radius: 28px;
+  border-radius: 16px;
   background: #fffaf6;
-  box-shadow: 0 18px 45px rgba(57, 38, 24, 0.08);
 }
 
-.featured-card img {
+.offering-card img {
   width: 100%;
   height: 220px;
   object-fit: cover;
 }
 
+.offering-copy a { margin-top: auto; }
+
 .offering-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
   padding: 1.45rem 1.45rem 1.55rem;
 }
 
@@ -365,7 +344,7 @@
   width: 42%;
   height: 44%;
   border: 8px solid #fcf7f1;
-  border-radius: 28px;
+  border-radius: 16px;
 }
 
 .home-cta {
@@ -395,7 +374,6 @@
 }
 
 @media (max-width: 1100px) {
-  .hero-shell,
   .section-heading,
   .offerings-grid,
   .rhythm-grid,
@@ -403,15 +381,6 @@
   .intro-grid,
   .cta-panel {
     grid-template-columns: 1fr;
-  }
-
-  .hero-notes {
-    grid-template-columns: 1fr;
-  }
-
-.hero-card img {
-    height: 340px;
-    object-position: center 36%;
   }
 
   .rhythm-visual img {
@@ -428,28 +397,12 @@
 }
 
 @media (max-width: 720px) {
-  .home-hero {
-    padding: 4rem 0 3rem;
-  }
+  .local-proof-grid { grid-template-columns: 1fr; }
 
-  .hero-layer {
-    background:
-      linear-gradient(180deg, rgba(24, 15, 11, 0.78), rgba(24, 15, 11, 0.48)),
-      url('/assets/teachers/arieta/gallery-8.jpg') 58% 28% / cover no-repeat;
-  }
-
-  .home-hero h1 {
-    max-width: none;
-    font-size: clamp(2.8rem, 13vw, 4.2rem);
-  }
-
-  .hero-text,
-  .section-heading p:last-child {
-    max-width: none;
-  }
-
-  .hero-card,
+  .local-proof-card,
   .intro-block,
+  .cta-panel { padding: 1.3rem; }
+
   .offering-card,
   .rhythm-visual img,
   .stack-main,
@@ -463,7 +416,7 @@
   }
 
   .offering-copy h3,
-  .hero-card-copy h2 {
+  .local-proof-card h2 {
     font-size: 1.5rem;
   }
 
@@ -498,7 +451,6 @@
   border: 1px solid #eadccb;
   border-radius: 24px;
   background: #fffaf6;
-  box-shadow: 0 18px 45px rgba(57, 38, 24, 0.08);
 }
 
 .credibility-grid > div {

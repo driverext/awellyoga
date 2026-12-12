@@ -1,44 +1,32 @@
 <section class="home-hero">
-  <div class="hero-layer"></div>
-  <div class="container hero-shell">
-    <div class="hero-copy">
-      <p class="eyebrow">Yoga for Anyone, Anywhere</p>
-      <h1>Online yoga with a therapeutic, nervous-system-aware approach.</h1>
-      <p class="hero-text">
-        A-WELL YOGA offers online classes, private sessions, workshops, and retreats for people who want practice that feels steady, personal, and genuinely supportive in real life.
-      </p>
-      <div class="hero-actions">
-        <a routerLink="/schedule" fragment="sunday-yoga" class="btn btn-primary">Explore Online Yoga Classes</a>
-        <a routerLink="/workshops" class="btn btn-secondary">See Upcoming Yoga Workshops</a>
-      </div>
-      <div class="hero-notes">
-        <div>
-          <span>Best for</span>
-          <strong>Beginners, gentle practice, therapeutic support</strong>
-        </div>
-        <div>
-          <span>Live Hatha Yoga on Zoom</span>
-          <strong>Sundays October–January · 11 a.m. EST (UTC−5) · $15 USD / €12 EUR</strong>
-        </div>
-        <div>
-          <span>Approach</span>
-          <strong>Embodied, neuroscience-informed yoga</strong>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-card">
-      <img src="/assets/classes/neuroyoga-therapeutic-yoga.jpg" alt="Therapeutic yoga practice" />
-      <div class="hero-card-copy">
-        <p class="card-kicker">Practice With Us</p>
-        <h2>Start with a class, private session, workshop, or retreat that fits where you are right now.</h2>
-        <p>
-          Join live Hatha Yoga on Zoom on Sundays October–January at 11 a.m. EST (UTC−5), $15 USD / €12 EUR per class. Explore personalized private sessions, workshops, and retreats for deeper practice.
-        </p>
-      </div>
+  <img src="/assets/classes/neuroyoga-therapeutic-yoga.jpg" alt="Therapeutic yoga practice" fetchpriority="high" />
+  <div class="container">
+    <h1>Yoga for Anyone,<br><em>Anywhere.</em></h1>
+    <p>Online yoga with a therapeutic, nervous-system-aware approach.</p>
+    <div class="hero-actions">
+      <a routerLink="/schedule" fragment="sunday-yoga" class="btn btn-primary">Explore Classes <span aria-hidden="true">→</span></a>
+      <a routerLink="/workshops" class="btn btn-secondary">View Workshops</a>
     </div>
   </div>
 </section>
+
+<div class="container hero-notes">
+  <div>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27C1 17 7 4 16 12C25 4 31 17 16 27Z"/></svg>
+    <span>Best for</span>
+    <strong>Beginners, gentle practice, therapeutic support</strong>
+  </div>
+  <div>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8H27V27H5ZM5 14H27M10 5V10M22 5V10M11 20H13M19 20H21"/></svg>
+    <span>Live Hatha Yoga on Zoom</span>
+    <strong>Sundays October–January · 11 a.m. EST (UTC−5) · $15 USD / €12 EUR</strong>
+  </div>
+  <div>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 28L21 12M10 23Q3 6 27 5Q28 30 10 23"/></svg>
+    <span>Approach</span>
+    <strong>Embodied, neuroscience-informed yoga</strong>
+  </div>
+</div>
 
 <section class="section home-intro">
   <div class="container intro-grid">
@@ -92,7 +80,7 @@
     </div>
 
     <div class="offerings-grid">
-      <article class="offering-card featured-card">
+      <article class="offering-card">
         <img src="/assets/classes/yin-yoga.jpg" alt="Yoga practice" />
         <div class="offering-copy">
           <p class="card-kicker">Online Classes</p>
@@ -105,6 +93,7 @@
       </article>
 
       <article class="offering-card">
+        <img src="/assets/home/space-2.jpg" alt="" loading="lazy" />
         <div class="offering-copy">
           <p class="card-kicker">Private Sessions</p>
           <h3>Personalized support for restoration, alignment, and nervous system repatterning.</h3>
@@ -116,6 +105,7 @@
       </article>
 
       <article class="offering-card">
+        <img src="/assets/home/space-1.jpg" alt="" loading="lazy" />
         <div class="offering-copy">
           <p class="card-kicker">Workshops + Events</p>
           <h3>Immersive experiences that go beyond the standard drop-in class.</h3>
