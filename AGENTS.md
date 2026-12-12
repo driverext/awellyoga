@@ -199,3 +199,10 @@ approve or undo it. After approval verify the public page read-only. To undo
 code, propose a revert branch and review request. For Sanity restore previous
 fields as a draft. Apply the same approval rules again. Never reset shared
 history. See docs/OWNER_SECURITY.md for Jacob's setup and audit.
+
+### Interactive owner previews
+
+For website reviews use the existing GitHub pull request and Vercel preview.
+Cloud HTTP portals are for the environment owner. Before giving Arieta a link,
+run the signed-out check in docs/OWNER_PREVIEW.md. A successful build or a
+redirect to a sign-in page does not demonstrate owner access.
