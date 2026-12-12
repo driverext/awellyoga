@@ -14,3 +14,14 @@ test('share addresses must belong to the verified branch or deployment',()=>{
   for(const url of ['https://other.example',branch+'/other','http://'+d.url,branch+'.example'])
     assert.throws(()=>verifyLink(url,branch,d.url));
 });
+
+import {verifyBranch} from './owner-preview.mjs';
+test('sharing requires the exact design branch alias and deployment',()=>{
+  const deployment={id:'id',meta:{githubCommitRef:'codex/clean-home'}};
+  const host='awellyoga-git-codex-clean-home-demo.vercel.app';
+  const alias={uid:'alias',deploymentId:'id',alias:host};
+  verifyBranch(alias,deployment,host,'codex/clean-home');
+  for (const delta of [{deploymentId:'stale'},{alias:'other'},{redirect:'elsewhere'}])
+    assert.throws(()=>verifyBranch({...alias,...delta},deployment,host,'codex/clean-home'));
+  assert.throws(()=>verifyBranch(alias,deployment,host,'master'));
+});

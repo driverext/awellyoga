@@ -1,4 +1,4 @@
-// Run from the design branch. Never print private share URLs or browser errors.
+// Run from the design branch. Only --design-share returns a verified link. Never run it in CI.
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {createRequire} from 'node:module';
@@ -14,6 +14,13 @@ export function verifyLink(link, branch, deployment) {
   if (![branch, 'https://' + deployment].includes(url.origin) || url.username || url.password ||
       url.pathname !== '/' || url.hash) throw Error('Unexpected preview address');
   return url;
+}
+
+export function verifyBranch(alias, deployment, host, branch) {
+  if (!branch.startsWith('codex/') || branch !== deployment.meta.githubCommitRef ||
+      !host.startsWith('awellyoga-git-') || alias.alias !== host ||
+      alias.deploymentId !== deployment.id || !alias.uid || alias.redirect)
+    throw Error('Expected the active design branch alias');
 }
 
 async function check() {
@@ -33,7 +40,33 @@ async function check() {
     return d;
   }
   const deployment = await resolve();
-  const link = verifyLink(AWELL_PREVIEW_LINK || url,url,deployment.url);
+  const share = process.argv[3] === '--design-share';
+  const link = verifyLink(share ? url : AWELL_PREVIEW_LINK || url,url,deployment.url);
+  if (share) {
+    const branch = execFileSync('git',['branch','--show-current'],{encoding:'utf8'}).trim();
+    async function aliasApi(path, method='GET') {
+      const api = new URL('https://api.vercel.com/' + path);
+      api.searchParams.set('teamId', VERCEL_ORG_ID);
+      const res = await fetch(api,{method,redirect:'error',
+        headers:{Authorization:'Bearer '+VERCEL_TOKEN,'Content-Type':'application/json'},
+        body:method === 'PATCH' ? '{}' : undefined});
+      if (!res.ok) throw Error();
+      return res.json();
+    }
+    const readAlias = async () => {
+      const alias = await aliasApi('v4/aliases/'+link.hostname);
+      verifyBranch(alias,deployment,link.hostname,branch);
+      return alias;
+    };
+    const shared = alias => Object.entries(alias.protectionBypass || {})
+      .find(([,access]) => access.scope === 'shareable-link');
+    let alias = await readAlias();
+    if (!shared(alias)) {
+      await aliasApi('aliases/'+encodeURIComponent(alias.uid)+'/protection-bypass','PATCH');
+      alias = await readAlias();
+    }
+    link.searchParams.set('_vercel_share',shared(alias)[0]);
+  }
   const browser = await chromium.launch({executablePath:CHROME_BIN || '/usr/bin/chromium',
     proxy:process.env.HTTPS_PROXY ? {server:process.env.HTTPS_PROXY} : undefined,
     env:{PATH:process.env.PATH,HOME:process.env.AWELL_BROWSER_HOME || process.env.HOME}});
@@ -52,8 +85,13 @@ async function check() {
     await page.waitForURL(link.origin+'/about',{timeout:8000});
     await page.goBack();
     await page.locator('app-home').waitFor({timeout:8000});
+    await page.setViewportSize({width:390,height:844});
+    await page.locator('nav .menu-toggle').click({timeout:5000});
+    await page.locator('nav a[href="/workshops"]').click({timeout:5000});
+    await page.waitForURL(link.origin+'/workshops',{timeout:8000});
     if (inspect().head !== head || (await resolve()).id !== deployment.id) throw Error();
     console.log('Signed-out homepage and navigation passed for '+head);
+    if (share) console.log(link.href); // Private delivery to the owner only.
   } finally { await browser.close(); }
 }
 

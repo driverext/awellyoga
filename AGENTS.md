@@ -206,3 +206,11 @@ For website reviews use the existing GitHub pull request and Vercel preview.
 Cloud HTTP portals are for the environment owner. Before giving Arieta a link,
 run the signed-out check in docs/OWNER_PREVIEW.md. A successful build or a
 redirect to a sign-in page does not demonstrate owner access.
+
+Jacob has authorized reusable Vercel share links for website design branches
+and their future design revisions. Automatically create or reuse the branch
+link with --design-share per docs/OWNER_PREVIEW.md without asking again.
+Send the verified interactive link directly to Arieta in private chat.
+Never use that option for protected work or branches containing private data.
+Keep shared branches design-only. This approval excludes production, project
+settings, spending, merging and publishing. Recheck each revision before delivery.
