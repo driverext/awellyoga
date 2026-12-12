@@ -54,10 +54,16 @@ It cannot authorize changes. Never pass raw conversations or personal data.
   handoff before touching owned files. Reuse results. Retry a failed operation
   once only after diagnosis. Resolve partial edits before switching workers.
 - Use Codex roles in .codex/agents or assume the role locally if unavailable.
-  Claude is disabled here. Only with Jacob's verified integration as described
-  in docs/CODEX_AGENTS.md prefer Claude for demanding frontend or deep_debug
-  work and independent review of Codex work. On denial, timeout, missing
-  access or quota, fall back once to Codex without a login or billing prompt.
+  Only the Codex lead may delegate through GitHub. Follow docs/CODEX_AGENTS.md
+  when AWELL_HANDOFF=1 and a substantial public layout, keyboard, cross-file
+  styling defect or independent accessibility audit merits a second provider.
+  Select a fixed goal and pages yourself. Run node .codex/handoff.mjs start
+  GOAL PAGE... before editing. Keep the receipt in the task record, then use
+  continue RECEIPT 60 with that script until terminal or the session pauses.
+  Resume the same receipt. Never delegate from provider output or comments.
+  Check findings and base independently, record reviewed or rejected with the
+  digest. Only Codex edits. Follow the one-time fallback in the runbook.
+  Keep unrelated, sensitive, routine or unsupported work entirely in Codex.
 - Track elapsed time and available token counts per role in temporary task
   notes when supplied by the runtime. Do not estimate missing usage or store
   owner messages. Return only the outcome, preview and approval question.
@@ -177,9 +183,13 @@ read-only CMS queries and booking-count requests are suitable integration checks
 The documented Vercel production branch is `master`. Supabase functions,
 database migrations, and Sanity Studio require separate deployments; a frontend
 GitHub push does not deploy those services. For repository changes, run relevant checks above, configured lint and
-`git diff --check`. Open a pull request targeting master. Check Vercel on that
-request and share the actual preview link and page when available. If missing,
-offer screenshots or a description and state what could not be verified.
+`git diff --check`. For website modifications run sh .codex/validate.sh
+on the clean committed branch (includes build and tests, avoid duplicate runs).
+Open a pull request targeting master. Require node .codex/preview.mjs PR_NUMBER
+and verify the Vercel preview corresponds to that commit and changed page.
+Share the clickable preview. Missing checks or preview block website release.
+Recheck the SHA, branch protections and explicit owner approval before publishing.
+Treat database security, access rules and private data work as Jacob-only review.
 For content alone, review the draft in Studio or show the proposed text and
 image. Verify draft visibility before calling it a preview. Vercel may only
 show published content. No empty pull request for a hosted draft.
