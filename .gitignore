@@ -47,9 +47,10 @@ sanity/.sanity/
 sanity/awell-yoga/.sanity/
 supabase/.temp/
 
-# Local environment files
-sanity/.env
-sanity/awell-yoga/.env
+# Private environment files at any depth
+.env
+.env.*
+!.env.example
 
 # Local dashboard auth secret (do not commit)
 src/app/config/dashboard-auth.local.ts

@@ -1,5 +1,7 @@
 # A-WELL Yoga Website
 
+Start with the [website owner guide](OWNER_GUIDE.md) or [Jacob’s setup and security checklist](docs/OWNER_SECURITY.md).
+
 Production site for A-WELL Yoga. The frontend is Angular, content is managed in Sanity, and booking/payment flows run through Supabase + Stripe.
 
 ## What lives here
@@ -86,7 +88,7 @@ Studio env values live in `sanity/awell-yoga/.env`:
 - `SANITY_STUDIO_DATASET`
 - `SANITY_STUDIO_PREVIEW_ORIGIN`
 
-If someone on the content side is editing regularly, point them to [sanity/awell-yoga/EDITOR_GUIDE.md](/Users/jacob/Projects/awellyoga/sanity/awell-yoga/EDITOR_GUIDE.md).
+If someone on the content side is editing regularly, point them to [sanity/awell-yoga/EDITOR_GUIDE.md](sanity/awell-yoga/EDITOR_GUIDE.md).
 
 ## Supabase overview
 
@@ -105,7 +107,7 @@ Key functions in the current booking flow:
 - `ytt-interest`
 - `neuroyoga-interest`
 
-See [supabase/README.md](/Users/jacob/Projects/awellyoga/supabase/README.md) for secrets and deployment notes.
+See [supabase/README.md](supabase/README.md) for secrets and deployment notes.
 
 ## Useful scripts
 
@@ -119,7 +121,7 @@ See [supabase/README.md](/Users/jacob/Projects/awellyoga/supabase/README.md) for
 
 ## Deployment notes
 
-See [docs/DEPLOYMENT.md](/Users/jacob/Projects/awellyoga/docs/DEPLOYMENT.md).
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 In practice, the live stack is split like this:
 

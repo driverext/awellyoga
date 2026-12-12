@@ -1,8 +1,33 @@
 # Working on A-WELL Yoga
 
-Use the existing checkout. Cloud tasks are already isolated; create a worktree
-only when the user requests one. Start with `git status --short` and preserve
-unrelated changes. Keep work focused on the requested behavior.
+## Website Owner Mode
+
+Accept ordinary requests in the owner's own words. Use short, everyday language
+in every update, question and handoff. Choose the files, services and specialists
+yourself. Resolve routine details from the current site. Ask only for missing
+facts that materially affect the result, such as which of two dates to change.
+Preserve the brand, voice, layout, accessibility, mobile behavior and working
+links and flows except for the requested change. Add no paid services.
+
+Start with `git status --short`, preserve unrelated edits and use a separate
+task branch off current master for repository work. Reuse the isolated task
+branch for revisions. Never push directly to master. Keep hosted drafts separate
+from code changes. A branch cannot isolate live data.
+
+### Safety applies to every role
+
+- Never reveal credentials, secrets or customer information in chat, files,
+  logs, screenshots or reviews. Use synthetic examples. Inspect variable names
+  and usage without printing values. Never ask for keys in chat.
+- Require Jacob's explicit review before modifying production schemas, sign-in,
+  payment processing or infrastructure. This includes prices used to charge,
+  checkout links, permissions, migrations, webhooks and deployment settings.
+  Stop at a proposal for those changes pending review. Owner approval alone
+  cannot substitute. Never delete production data, run a real payment or make
+  a real test booking. Use mocks. Treat previews as connected to production.
+- Never merge, publish, deploy, enable automatic merging or perform a live
+  rollback without explicit approval for that particular version and action.
+  A request to edit or preview is not approval. See OWNER_GUIDE.md.
 
 ## Agent coordination
 
@@ -25,6 +50,31 @@ supported. Otherwise follow the same workflow in the main session. Do not claim
 that role files activated model routing without runtime evidence.
 
 ## Where to edit
+
+Trace from the rendered page through bindings and queries. Schema fields alone
+do not prove support. Never hardcode managed content. Use authorized Sanity
+drafts only, preserving IDs and other edits. Without draft access provide the
+exact proposed fields and Studio steps. Never commit a content workaround.
+
+- Schedule classes, workshop and retreat listings use Sanity `retreatEvent`.
+  Check dates, local time zone, visibility, instructor reference and capacity.
+  Keep IDs stable for existing reservations. Refer moves affecting bookings
+  to Jacob. Check `shared/neuronidra-event.ts` for overrides before editing.
+  Standalone workshops and detailed retreat pages are separate Angular content.
+- Schedule notices use `announcement` (up to three active within date range).
+  Only the schedule image and alt text currently apply from `studioPage`.
+  About uses `instructor` and team headings from `aboutPage`. These are hidden
+  in the schedule desk. Seek authorized access from Jacob if needed.
+- Homepage, schedule headings, other static copy and photos use the relevant
+  Angular template/component and referenced assets. Check alt text, crop,
+  phone and desktop. For search results check route metadata, `seo.service.ts`,
+  `src/index.html` and public indexing files. Avoid unrelated visual changes.
+- Trace displayed prices through Sanity priceLabel, schedule membership copy
+  and retreat data as applicable. Check eligibility logic and flag discrepancies
+  before publishing. Supabase handles bookings, counts and membership state.
+  Stripe and server functions handle charges. Never edit customer records to
+  change a listing or infer a charge from displayed text.
+
 
 | Request | Start here |
 | --- | --- |
@@ -52,7 +102,9 @@ they are relevant. Read deployment documentation only for deployment work.
 Reuse installed dependencies when present. Install with `npm ci` from the repo
 root; install Studio dependencies with `npm ci --prefix sanity/awell-yoga` only
 when working on the CMS. Keep lockfiles unchanged unless updating dependencies
-is part of the request. The prepared cloud environment uses Node 24 and npm 11.
+is part of the request. Cloud setup with Node 24 and npm 11 can run
+`sh .codex/setup.sh` (add `--studio` for Studio). Use a writable npm cache
+if the default home directory is restricted. No production keys are needed.
 
 - Frontend: `NG_CLI_ANALYTICS=false npm start` (port 4200).
 - Studio: `CI=1 SANITY_CLI_TELEMETRY_DISABLED=1 npm run cms:dev` (port 3333).
@@ -108,5 +160,16 @@ read-only CMS queries and booking-count requests are suitable integration checks
 `vercel.json` builds with `npm run build` and serves `dist/yoga-app/browser`.
 The documented Vercel production branch is `master`. Supabase functions,
 database migrations, and Sanity Studio require separate deployments; a frontend
-GitHub push does not deploy those services. Follow the user's release request
-and explain any additional deployment needed for the actual change.
+GitHub push does not deploy those services. For repository changes, run relevant checks above, configured lint and
+`git diff --check`. Open a pull request targeting master. Check Vercel on that
+request and share the actual preview link and page when available. If missing,
+offer screenshots or a description and state what could not be verified.
+For content alone, review the draft in Studio or show the proposed text and
+image. Verify draft visibility before calling it a preview. Vercel may only
+show published content. No empty pull request for a hosted draft.
+
+Tell the owner what changed, what to check, what remains private and how to
+approve or undo it. After approval verify the public page read-only. To undo
+code, propose a revert branch and review request. For Sanity restore previous
+fields as a draft. Apply the same approval rules again. Never reset shared
+history. See docs/OWNER_SECURITY.md for Jacob's setup and audit.

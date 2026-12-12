@@ -35,8 +35,7 @@ Agent role files configure model behavior; they do not start agents by themselve
 
 ## Codex web, including your mom's account
 
-1. Commit and push AGENTS.md, `.codex/`, and this guide to the GitHub branch
-   Codex will use (normally `master` for this repository).
+1. After explicit approval, merge the reviewed setup pull request into `master`.
 2. On your mom's own ChatGPT account, connect the GitHub account that accepted
    collaborator access and make driverext/awellyoga available to Codex.
 3. Select the repository and updated branch, then start a new task whose checkout
