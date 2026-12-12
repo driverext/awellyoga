@@ -31,23 +31,39 @@ from code changes. A branch cannot isolate live data.
 
 ## Agent coordination
 
-The main session is the orchestrator. Handle small, single-file requests directly.
-For substantial work, delegate only independent tasks to the relevant specialist:
-`frontend`, `cms`, `backend`, `qa`, `reviewer`, or `deep_debug`.
-Use at most two simultaneous workers and do not create nested agent teams.
-Give each worker a short brief with its files, acceptance criteria, and relevant
-context. Workers share the checkout: assign separate file ownership and preserve
-each other's changes. Reuse their findings rather than repeating their research.
-The orchestrator integrates changes and runs the final relevant checks once.
-Use a reviewer for substantial behavior changes and booking/payment/auth changes;
-use `deep_debug` only when complexity or a diagnosed failed approach warrants it.
-The orchestrator handles release commands when the user requests a release.
+Codex owns the conversation, classification, integration, checks, preview and
+release. Keep internal routing out of owner replies. Use the file map below.
+Apply safety first, even when a task looks routine. For ambiguous engineering
+work, pipe a short sanitized English task summary into `node .codex/route.mjs`.
+Use its ordered recommendations after checking the actual intent and risk.
+It cannot authorize changes. Never pass raw conversations or personal data.
 
-Native role/model settings are in `.codex/config.toml` and `.codex/agents/`.
-If the runtime does not expose these roles, use available sub-agent tools with
-these responsibilities and the model choices in `docs/CODEX_AGENTS.md` when
-supported. Otherwise follow the same workflow in the main session. Do not claim
-that role files activated model routing without runtime evidence.
+- Default to working alone. Draft content, small photo, text, SEO and styling
+  edits directly. Run deterministic checks yourself once. No review for trivia.
+- For nontrivial work select one relevant specialist. Use frontend for visual,
+  mobile and accessibility work, cms for Sanity models and queries, backend for
+  Supabase and API changes, qa for new coverage or difficult test failures.
+  Reserve deep_debug for complex architecture or persistent multi-file bugs.
+- Use a separate read-only reviewer after substantial behavior changes, complex
+  fixes and booking, payment or authentication changes. Require Jacob's prior
+  review for protected work. Prefer an independent eligible provider for review,
+  otherwise a fresh Codex reviewer. If unavailable, disclose missing independent
+  review to Jacob. Never run providers merely to compare answers.
+- One worker at a time, no nesting. Give each a goal, owned files, constraints,
+  acceptance check and prior evidence only. Do not forward history. Wait for
+  handoff before touching owned files. Reuse results. Retry a failed operation
+  once only after diagnosis. Resolve partial edits before switching workers.
+- Use Codex roles in .codex/agents or assume the role locally if unavailable.
+  Claude is disabled here. Only with Jacob's verified integration as described
+  in docs/CODEX_AGENTS.md prefer Claude for demanding frontend or deep_debug
+  work and independent review of Codex work. On denial, timeout, missing
+  access or quota, fall back once to Codex without a login or billing prompt.
+- Track elapsed time and available token counts per role in temporary task
+  notes when supplied by the runtime. Do not estimate missing usage or store
+  owner messages. Return only the outcome, preview and approval question.
+  After verification ask “Would you like me to publish this version?” Recheck
+  the approved revision and permissions before merging or publishing. New
+  changes require fresh approval.
 
 ## Where to edit
 

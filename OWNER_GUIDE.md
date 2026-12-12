@@ -4,7 +4,7 @@
 
 1. Open [Codex](https://chatgpt.com/codex) and sign in with the account Jacob invited.
 2. Start a new task and choose **driverext/awellyoga**. If asked which version to start from, choose **master**. If the site is missing, ask Jacob to check your access.
-3. Describe what you want visitors to see. You can paste the words you want or ask Codex to suggest wording. Keep replies about the same change in that conversation.
+3. Stay in this chat for the whole request. Codex chooses the help it needs and checks the work. You never need to open Claude. Describe what you want visitors to see. You can paste the words you want or ask Codex to suggest wording. Keep replies about the same change in that conversation.
 
 Try this first.
 

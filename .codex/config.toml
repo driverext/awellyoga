@@ -4,7 +4,7 @@ model_reasoning_effort = "low"
 
 [agents]
 enabled = true
-max_concurrent_threads_per_session = 2
+max_concurrent_threads_per_session = 1
 max_depth = 1
 
 [agents.frontend]
@@ -12,7 +12,7 @@ description = "Angular pages, styles, navigation, and responsive interaction."
 config_file = "agents/frontend.toml"
 
 [agents.cms]
-description = "Straightforward Sanity content fields and editor changes."
+description = "Sanity queries, content models and editor changes beyond routine drafts."
 config_file = "agents/cms.toml"
 
 [agents.backend]

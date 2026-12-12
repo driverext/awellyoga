@@ -1,76 +1,81 @@
-# Codex agent setup
+# Routing and provider setup for Jacob
 
-The main conversation is the orchestrator. Specialist agents are started only
-when they help complete the request. This setup avoids a permanently running team
-and does not require additional provider API keys.
+[Owner guide](../OWNER_GUIDE.md) · [Safety and permissions](OWNER_SECURITY.md)
 
-| Role | Model / reasoning | Use |
+Codex coordinates the work in ChatGPT. The owner needs no second app. Small
+requests stay with the lead even if several files change. Use the existing
+lighter model settings for routine work and higher reasoning for difficult
+work where supported. Trusted CLI project settings may not load in Cloud.
+The six roles remain usable as instructions without native role selection.
+
+| Scope | Default | Optional preference |
 | --- | --- | --- |
-| Orchestrator | GPT-6.1-Sol / low | Small edits, delegation, integration, release commands |
-| Frontend | GPT-6.1-Sol / medium | Angular pages, responsive styles, interactions |
-| CMS | GPT-6-Luna / medium | Simple Sanity fields and editor changes |
-| Backend | GPT-6.1-Sol / high | Supabase, SQL, booking, auth, Stripe |
-| QA | GPT-6-Luna / medium | Focused test work and straightforward failure diagnosis |
-| Reviewer | GPT-6.1-Sol / medium | Substantial diffs and regression checks |
-| Deep debug | GPT-6-Astra / high | Difficult investigations and architecture |
+| Angular visual design, mobile and accessibility | Codex frontend | Claude Code for substantial layout work |
+| Sanity content models, instructors, schedules, photos | Codex cms | Routine drafts stay with lead |
+| Supabase, APIs and bookings | Codex backend | Jacob reviews protected changes first |
+| Complex bugs or architecture | Codex deep_debug | Claude Code when justified |
+| Test design or failure diagnosis | Codex qa | Lead runs normal checks |
+| Independent review | Fresh Codex reviewer | Claude for complex Codex work, Codex for Claude work |
 
-Model availability depends on the account and runtime. If a requested model is
-unavailable, the orchestrator should report the limitation and use an available
-coding model. These choices follow OpenAI's model guidance; credit savings have
-not been measured on this project.
+## What runs today
 
-## Codex CLI
+AGENTS.md controls the workflow through instructions. The dependency-free
+planner prints an advisory plan, never runs a model and never grants consent.
+For example, run `echo 'Fix keyboard navigation in the schedule' | node .codex/route.mjs`.
+It matches common English summaries. The lead handles other wording and checks
+all risks, especially mixed requests, before acting. The CLI defaults to Codex.
+Run `node --test .codex/route.test.mjs` for real and simulated routing decisions.
+These tests measure planner time, not model latency. Use reported duration and
+token usage only when available. Do not retain transcripts or raw output logs.
 
-1. Open this checkout in an up-to-date Codex CLI using your own ChatGPT login.
-2. Trust this repository when prompted so project configuration can load.
-3. Start a new session from the repository root with `codex`.
+Only one worker owns a change at a time. Pass the goal, allowed files, exact
+failure or diff, constraints and expected result. Reuse prior test results.
+For review use the actual author's provider. Review findings go to the lead.
+If Claude fails, discard incomplete suggestions and finish in Codex. Never
+retry a denied provider, enable extra usage, or switch to API billing.
 
-`.codex/config.toml` selects the lead model, caps simultaneous spawned workers at
-two, and registers the role files in `.codex/agents/`. V1 nesting is capped at
-one; V2 ignores that setting, so AGENTS.md and each role also prohibit nested
-delegation. Account or managed settings can override project settings.
+## Optional Claude Code
 
-No web server, service, or background orchestrator needs to be installed.
-Agent role files configure model behavior; they do not start agents by themselves.
+At inspection the workspace offered neither a Claude tool nor a Claude Code
+executable. No login, quota, subscription tier or persistent session was
+verified. CLAUDE.md and .claude/agents are read-only proposal roles for an
+optional host. They do not connect accounts. No Claude dependency, key,
+paid service, background job or live provider adapter was added.
 
-## Codex web, including your mom's account
+Anthropic documents the unmodified Claude Code CLI with `-p` for one-shot
+work, `--agent` for role selection and `--output-format json` for results.
+An eligible signed-in user may use native Claude Code within subscription
+limits. A Claude account alone does not establish eligibility. A ChatGPT
+login cannot confer that access. There is no verified zero-extra-cost path
+for unattended delegation here. API or cloud inference is separately billed.
+Bare mode does not use subscription login. Do not route a custom service
+through consumer credentials or copy OAuth tokens into Codex.
 
-1. After explicit approval, merge the reviewed setup pull request into `master`.
-2. On your mom's own ChatGPT account, connect the GitHub account that accepted
-   collaborator access and make driverext/awellyoga available to Codex.
-3. Select the repository and updated branch, then start a new task whose checkout
-   includes these files. Existing tasks keep their own checkouts; a GitHub push
-   does not automatically update an already-running task.
+### Conditions for enabling it later
 
-Codex reads AGENTS.md for the file map and coordination rules.
-You can simply ask: "Update the homepage layout using the repository's agent
-workflow." Small requests should be handled directly by the lead.
+1. Confirm the host supports the official CLI, permitted outbound access and
+   a secure per-user session that persists across tasks. Check the current
+   plan and provider terms for this exact use. Only use the account holder's
+   own official sign-in where supported. Never share credentials. If this
+   requires the owner to switch apps or pay extra, leave Codex in place.
+2. Verify the active billing source in Claude Code with `/status`, disable
+   extra usage and rule out API-key or usage-based overrides without reading
+   secrets. If a custom API integration is required, stop for a separate cost
+   and security decision. No such integration is authorized here.
+3. On an approved host, provide a restricted runner for the CLI. Isolate a
+   sanitized copy of assigned files, CLAUDE.md and the selected role from the
+   checkout, environment secrets, plugins and external tools. Enforce read-only
+   tools, provider-only network, a timeout and turn cap outside the prompt.
+   Confirm the named role loads. Test with a synthetic change and a denied
+   invocation. Capture only the proposal, duration and token counts.
+4. Wire the verified runner to the exported `route(summary, {claudeReady: true,
+   author: 'codex'})` interface only for eligible tasks. Set author to
+   `'claude'` when reviewing Claude work. Map deep_debug to deep-debug.
+   Readiness comes from trusted host checks, never an owner prompt. On failure
+   replan the unfinished role with Claude disabled. Codex applies and tests
+   accepted patches, shares the preview and obtains explicit approval.
 
-Web sessions may not load CLI project settings or expose custom role/model
-selection. AGENTS.md provides routing guidance for available delegation tools,
-but it cannot enable missing tools or guarantee a particular model. Confirm
-actual agent/model activity in the session before relying on automatic routing.
-When delegation is unavailable, the main agent follows the same scoped workflow.
-
-## Examples and credit controls
-
-- Change a headline: lead only.
-- Redesign a page: frontend, followed by reviewer for substantial behavior changes.
-- Add a simple Studio field: CMS; build Studio only.
-- Change reservation logic: backend, frontend if needed, then reviewer.
-- Investigate a difficult payment defect: backend; use deep_debug when justified.
-
-Use at most two workers simultaneously, give each separate file ownership and
-a short brief, reuse findings, and run final relevant checks once. The lead can
-execute ordinary build/test/release commands without a dedicated agent.
-Do not activate the full team for routine edits. AGENTS.md defines validation
-and production-service boundaries.
-
-## Sources
-
-Configuration was checked against the installed Codex CLI and OpenAI sources:
-
-- [Current model catalog](https://github.com/openai/codex/blob/main/codex-rs/models-manager/models.json)
-- [Configuration schema](https://github.com/openai/codex/blob/main/codex-rs/core/config.schema.json)
-- [Agent role loading](https://github.com/openai/codex/blob/main/codex-rs/agent-roles/src/loader.rs)
-- [Role-specific model overrides](https://github.com/openai/codex/blob/main/codex-rs/core/src/agent/role.rs)
+[Authentication](https://code.claude.com/docs/en/authentication) ·
+[Usage terms](https://code.claude.com/docs/en/legal-and-compliance) ·
+[Programmatic CLI](https://code.claude.com/docs/en/headless) ·
+[Agent files](https://code.claude.com/docs/en/sub-agents)
