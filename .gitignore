@@ -14,6 +14,13 @@ yarn-error.log
 # IDEs and editors
 .idea/
 .claude/
+!/.claude/
+/.claude/*
+!/.claude/agents/
+/.claude/agents/*
+!/.claude/agents/frontend.md
+!/.claude/agents/deep-debug.md
+!/.claude/agents/reviewer.md
 .project
 .classpath
 .c9/
