@@ -1,24 +1,3 @@
-/* Page Header (reusing style from other pages) */
-.page-header {
-  background-color: var(--primary-green);
-  color: var(--text-light);
-  padding: 5rem 0;
-  text-align: center;
-}
-
-.page-header h1 {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-  color: white;
-}
-
-.page-header p {
-  font-size: 1.2rem;
-  max-width: 600px;
-  margin: 0 auto;
-  color: rgba(255, 255, 255, 0.9);
-}
-
 /* Introduction Section */
 .intro-section {
   background-color: white;
@@ -239,6 +218,7 @@
 }
 
 .workshop-actions {
+  flex-wrap: wrap;
   display: flex;
   gap: 1rem;
   align-items: center;
@@ -698,3 +678,8 @@
   color: #595959;
   font-weight: 600;
 }
+
+.container .series.container { width:100%; margin-bottom:3rem; }
+.workshops-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr)); }
+.workshop-footer { flex-wrap:wrap; }
+.previous-workshops summary { cursor:pointer; padding-block:1rem; font-weight:700; color:var(--sage-700); }

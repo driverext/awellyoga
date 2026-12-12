@@ -1,8 +1,13 @@
 <!-- Page Header -->
 <section class="page-header">
   <div class="container">
-    <h1>{{ pageTitle }}</h1>
-    <p>{{ pageSubtitle }}</p>
+    <h1>Class schedule</h1>
+    <p>Practice live on Zoom or join us in Pristina.</p>
+    <nav class="jump-links" aria-label="Schedule sections">
+      <a routerLink="/schedule" fragment="calendar">Event calendar</a>
+      <a routerLink="/schedule" fragment="private-session-request">Private sessions</a>
+      <a routerLink="/schedule" fragment="membership-options">Memberships</a>
+    </nav>
   </div>
 </section>
 
@@ -29,140 +34,130 @@
   </div>
 </section>
 
-<section class="section" id="sunday-yoga" aria-labelledby="sunday-yoga-heading">
-  <div class="container">
-    <div class="booking-steps-card">
-      <h2 id="sunday-yoga-heading">Hatha Yoga via Zoom</h2>
-      <p><strong>Sundays, October–January · 11:00 a.m. EST (UTC−5)</strong></p>
-      <p>A live Hatha Yoga practice with Arieta, wherever you are.</p>
-      <div class="hatha-pricing">
-        <label for="hatha-currency">Class currency</label>
-        <select id="hatha-currency" [(ngModel)]="hathaCurrency">
-          <option value="USD">USD — US dollars</option>
-          <option value="EUR">EUR — Euros</option>
-        </select>
-        <p class="hatha-price" aria-live="polite"><strong>{{ hathaCurrency === 'EUR' ? '€12 EUR' : '$15 USD' }}</strong> per class</p>
-      </div>
-      <p>Booking and joining details will be available here soon.</p>
+<section class="container agenda" aria-labelledby="weekly">
+  <h2 id="weekly">Weekly classes</h2>
+  <article id="sunday-yoga">
+    <img src="/assets/classes/yin-yoga.jpg" alt="">
+    <div>
+      <span class="studio-label">Live on Zoom</span>
+      <h3>Hatha Yoga with Arieta</h3>
+      <p>Sundays, October–January · 11 a.m. EST (UTC−5)</p>
+      <p>Booking and Zoom details coming soon.</p>
     </div>
-  </div>
-</section>
-
-<section class="section" id="prenatal-yoga" aria-labelledby="prenatal-yoga-heading">
-  <div class="container">
-    <div class="booking-steps-card">
-      <h2 id="prenatal-yoga-heading">Prenatal Yoga</h2>
-      <p><strong>Sundays · 3:00 p.m. local time</strong></p>
-      <p>In person · Pristina, Kosovo</p>
-      <p>A supportive yoga practice for pregnancy, with gentle movement, breath, and relaxation.</p>
-      <p><strong>€20 EUR drop-in</strong> or <strong>€60 EUR for one month (4 sessions)</strong>.</p>
-      <a href="mailto:info@awellyoga.com?subject=Prenatal%20Yoga" class="btn btn-primary">Ask About Prenatal Yoga</a>
+    <div class="class-rate">
+      <label for="hatha-currency">Price per class</label>
+      <select id="hatha-currency" [(ngModel)]="hathaCurrency" aria-label="Hatha Yoga class currency">
+        <option value="USD">USD</option>
+        <option value="EUR">EUR</option>
+      </select>
+      <strong aria-live="polite">{{ hathaCurrency === 'EUR' ? '€12 EUR' : '$15 USD' }}</strong>
+    </div>
+    <a class="btn btn-primary" href="mailto:info@awellyoga.com?subject=Sunday%20Zoom%20class">Zoom enquiries</a>
+  </article>
+  <article id="prenatal-yoga">
+    <img src="/assets/classes/prenatal-yoga.jpg" alt="">
+    <div>
+      <span class="studio-label">In person · Pristina, Kosovo</span>
+      <h3>Prenatal Yoga</h3>
+      <p>Sundays · 3 p.m. local time</p>
       <p>Contact us for the venue and booking details.</p>
     </div>
-  </div>
+    <div class="class-rate">
+      <span>Drop-in</span>
+      <strong>€20 EUR</strong>
+      <span>€60 for 4 sessions in a month</span>
+    </div>
+    <a class="btn btn-secondary" href="mailto:info@awellyoga.com?subject=Prenatal%20Yoga">Prenatal enquiries</a>
+  </article>
 </section>
 
-<!-- Schedule Teaser -->
-<section class="section schedule-teaser">
-  <div class="container">
-    <div class="schedule-content">
-      <div class="schedule-text">
-        <h2>{{ scheduleHeading }}</h2>
-        <p>{{ scheduleBody }}</p>
-        <div class="schedule-cta">
-          <a [href]="scheduleButtonUrl" class="btn btn-primary">{{ scheduleButtonLabel }}</a>
-          <p class="schedule-note">{{ scheduleNote }}</p>
-        </div>
-      </div>
-      <div class="schedule-image">
-        <img [src]="scheduleImageUrl" [alt]="scheduleImageAlt" class="img-rounded">
-      </div>
-    </div>
+<section class="container series">
+  <div>
+    <span class="studio-label">Starting January 2027</span>
+    <h2>Monthly masterclass</h2>
+    <p>One masterclass each month. Topics, dates and registration details are coming soon.</p>
   </div>
+  <a routerLink="/workshops" class="btn btn-secondary">Explore workshops →</a>
 </section>
 
 <section class="section calendar-section" id="calendar">
   <div class="container">
-    <div class="booking-steps-card">
-      <h3>How To Book</h3>
-      <p>1. Click a date on the calendar.</p>
-      <p>2. Open the class or event you want.</p>
-      <p>3. Choose drop-in checkout or membership booking.</p>
-      <p>4. Stripe confirms your payment and your confirmation email follows right after.</p>
-    </div>
-
-    <h2 class="text-center">Find a Class</h2>
-    <p class="text-center sub-heading">Click a date to view everything happening that day</p>
+    <h2>Event calendar</h2>
+    <p>Choose a marked date to see event times, availability and booking options.</p>
     <p class="text-center pricing-flow-message" *ngIf="pricingFlowMessage">{{ pricingFlowMessage }}</p>
 
-    <div class="calendar-shell">
-      <div class="calendar-toolbar">
-        <button type="button" class="month-nav" (click)="previousMonth()">Previous</button>
-        <h3>{{ monthLabel() }}</h3>
-        <button type="button" class="month-nav" (click)="nextMonth()">Next</button>
-      </div>
-
-      <div class="calendar-grid-header">
-        <span *ngFor="let day of weekdayLabels">{{ day }}</span>
-      </div>
-
-      <div class="calendar-grid">
-        <button
-          type="button"
-          class="calendar-day"
-          *ngFor="let day of calendarDays"
-          [class.outside-month]="!day.inCurrentMonth"
-          [class.selected]="isSelected(day)"
-          [class.has-events]="day.eventCount > 0"
-          (click)="selectDate(day)"
-        >
-          <span class="day-number">{{ day.date | date: 'd' }}</span>
-          <span class="day-events" *ngIf="day.eventCount > 0">{{ day.eventCount }} event<span *ngIf="day.eventCount > 1">s</span></span>
-        </button>
-      </div>
-    </div>
-
-    <div class="day-events-panel">
-      <h3>{{ selectedDateHeading() }}</h3>
-      <div *ngIf="selectedDateEvents().length > 0; else noEventsForDay">
-        <article class="calendar-event-card" *ngFor="let event of selectedDateEvents()">
-          <div class="event-card-main">
-            <div class="event-card-details">
-              <div class="event-badge">{{ event.eventType }}</div>
-              <h4>{{ event.title }}</h4>
-              <p class="event-time">
-                <ng-container *ngIf="isNeuroNidra(event); else standardEventTime">18:00–20:00</ng-container>
-                <ng-template #standardEventTime>
-                  {{ event.startDate | date: 'h:mm a' }}
-                  <span *ngIf="event.endDate"> - {{ event.endDate | date: 'h:mm a' }}</span>
-                </ng-template>
-              </p>
-              <p class="event-teacher" *ngIf="event.instructorName">With {{ event.instructorName }}</p>
-              <p class="event-location" *ngIf="event.location">{{ event.location }}</p>
-              <p class="event-price" *ngIf="event.priceLabel">{{ event.priceLabel }}</p>
-              <p class="event-spots" *ngIf="isEventFull(event)">
-                <span class="event-full-text">Class Full</span>
-              </p>
-              <p *ngIf="event.summary">{{ event.summary }}</p>
-            </div>
-            <div class="event-card-actions">
-              <button type="button" class="btn btn-primary" [disabled]="isEventFull(event)" [class.btn-disabled]="isEventFull(event)" (click)="openBooking(event)">
-                {{ bookingButtonLabel(event) }}
-              </button>
-            </div>
-          </div>
-          <a *ngIf="event.ctaLabel && event.ctaUrl" [href]="event.ctaUrl" class="btn btn-text">
-            {{ event.ctaLabel }}
-          </a>
-        </article>
-      </div>
-      <ng-template #noEventsForDay>
-        <div class="calendar-empty">
-          <p>No events on this date. Pick another day.</p>
+    <div class="date-layout">
+      <div class="calendar-shell">
+        <div class="calendar-toolbar">
+          <button type="button" class="month-nav" (click)="changeMonth(-1)" aria-label="Previous month">‹</button>
+          <h3 aria-live="polite">{{ monthLabel() }}</h3>
+          <button type="button" class="month-nav" (click)="changeMonth(1)" aria-label="Next month">›</button>
         </div>
-      </ng-template>
-    </div>
 
+        <div class="calendar-grid-header">
+          <span *ngFor="let day of weekdayLabels">{{ day }}</span>
+        </div>
+
+        <div class="calendar-grid">
+          <button
+            type="button"
+            class="calendar-day"
+            *ngFor="let day of calendarDays"
+            [class.outside-month]="!day.inCurrentMonth"
+            [class.selected]="isSelected(day)"
+            [class.has-events]="day.eventCount > 0"
+            [attr.aria-pressed]="isSelected(day)"
+            [attr.aria-label]="(day.date | date:'fullDate') + ', ' + day.eventCount + ' events'"
+            (click)="selectDate(day)"
+          >
+            <span class="day-number">{{ day.date | date: 'd' }}</span>
+            <span class="day-events" *ngIf="day.eventCount > 0">{{ day.eventCount }} event<span *ngIf="day.eventCount > 1">s</span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="day-events-panel" aria-live="polite">
+        <h3>{{ selectedDate | date:'EEEE, MMMM d' }}</h3>
+        <div *ngIf="selectedDateEvents().length > 0; else noEventsForDay">
+          <article class="calendar-event-card" *ngFor="let event of selectedDateEvents()">
+            <div class="event-card-main">
+              <div class="event-card-details">
+                <div class="event-badge">{{ event.eventType }}</div>
+                <h4>{{ event.title }}</h4>
+                <p class="event-time">
+                  <ng-container *ngIf="isNeuroNidra(event); else standardEventTime">18:00–20:00</ng-container>
+                  <ng-template #standardEventTime>
+                    {{ event.startDate | date: 'h:mm a' }}
+                    <span *ngIf="event.endDate"> - {{ event.endDate | date: 'h:mm a' }}</span>
+                  </ng-template>
+                </p>
+                <p class="event-teacher" *ngIf="event.instructorName">With {{ event.instructorName }}</p>
+                <p class="event-location" *ngIf="event.location">{{ event.location }}</p>
+                <p class="event-price" *ngIf="event.priceLabel">{{ event.priceLabel }}</p>
+                <p class="event-spots" *ngIf="isEventFull(event)">
+                  <span class="event-full-text">Class Full</span>
+                </p>
+                <p *ngIf="event.summary">{{ event.summary }}</p>
+              </div>
+              <div class="event-card-actions">
+                <button type="button" class="btn btn-primary" [disabled]="isEventFull(event)" [class.btn-disabled]="isEventFull(event)" (click)="openBooking(event)">
+                  {{ bookingButtonLabel(event) }}
+                </button>
+              </div>
+            </div>
+            <a *ngIf="event.ctaLabel && event.ctaUrl" [href]="event.ctaUrl" class="btn btn-text">
+              {{ event.ctaLabel }}
+            </a>
+          </article>
+        </div>
+        <ng-template #noEventsForDay>
+          <div class="calendar-empty">
+            <p>No events listed for this date.</p>
+            <a routerLink="/schedule" fragment="weekly" class="btn-text">View weekly classes</a>
+          </div>
+        </ng-template>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -301,6 +296,23 @@
     </form>
   </section>
 </div>
+
+<section class="section private-sessions" id="private-session-request">
+  <div class="container">
+    <div class="private-content">
+      <img [src]="scheduleImageUrl" [alt]="scheduleImageAlt" loading="lazy">
+      <div class="private-text">
+        <h2>Private Sessions</h2>
+        <p>
+          Looking for personalized attention? Friday private sessions are available by appointment from 12:00 PM-6:00 PM
+          with either Arieta or Sommer. Each private session is $120 and tailored to your goals.
+        </p>
+        <button type="button" class="btn btn-primary" (click)="bookPrivateSession()">Request a private session</button>
+        <p class="private-session-success" *ngIf="privateSessionSuccess">{{ privateSessionSuccess }}</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="section membership-section" id="membership-options">
   <div class="container">
@@ -542,120 +554,45 @@
   </section>
 </div>
 
-<!-- Registration Process -->
-<section class="section registration-section">
-  <div class="container">
-    <h2 class="text-center">How to Register</h2>
-    <div class="steps-container">
-      <div class="step">
-        <div class="step-number">1</div>
-        <div class="step-content">
-          <h3>Choose A Date</h3>
-          <p>Use the calendar to find the day and class time you want.</p>
-        </div>
-      </div>
-      
-      <div class="step">
-        <div class="step-number">2</div>
-        <div class="step-content">
-          <h3>Select Your Class</h3>
-          <p>Click the class card that fits your schedule.</p>
-        </div>
-      </div>
-      
-      <div class="step">
-        <div class="step-number">3</div>
-        <div class="step-content">
-          <h3>Click Book</h3>
-          <p>Enter your email and continue to secure checkout.</p>
-        </div>
-      </div>
-      
-      <div class="step">
-        <div class="step-number">4</div>
-        <div class="step-content">
-          <h3>Enjoy Your Practice</h3>
-          <p>Arrive 10-15 minutes before class to check in, set up your space, and prepare for your session.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Class Policies -->
 <section class="section policies-section">
   <div class="container">
     <h2 class="text-center">Class Policies</h2>
     
     <div class="policies-grid">
-      <div class="policy-card">
-        <div class="policy-icon">
-          <span class="material-icons">event_busy</span>
-        </div>
-        <h3>Booking & Cancellation</h3>
+      <details>
+        <summary>Booking & Cancellation</summary>
         <p>Bookings may be canceled up to 6 hours before class start for account credit. Late cancellations and no-shows are charged in full.</p>
-      </div>
+      </details>
       
-      <div class="policy-card">
-        <div class="policy-icon">
-          <span class="material-icons">access_time</span>
-        </div>
-        <h3>Arrival & Late Entry</h3>
+      <details>
+        <summary>Arrival & Late Entry</summary>
         <p>For online classes, join Zoom at least 5 minutes early to check your connection. For safety and class flow, late entry is not guaranteed.</p>
-      </div>
+      </details>
       
-      <div class="policy-card">
-        <div class="policy-icon">
-          <span class="material-icons">event_available</span>
-        </div>
-        <h3>Capacity & Waitlist</h3>
+      <details>
+        <summary>Capacity & Waitlist</summary>
         <p>Class spots are first come, first served. If a class is full, join the waitlist when available and confirm promptly if notified.</p>
-      </div>
+      </details>
       
-      <div class="policy-card">
-        <div class="policy-icon">
-          <span class="material-icons">payments</span>
-        </div>
-        <h3>Payments & Credits</h3>
+      <details>
+        <summary>Payments & Credits</summary>
         <p>All purchases are final and non-refundable unless required by law. Approved exceptions are issued as account credit.</p>
-      </div>
+      </details>
       
-      <div class="policy-card">
-        <div class="policy-icon">
-          <span class="material-icons">phone_in_talk</span>
-        </div>
-        <h3>Class Etiquette</h3>
+      <details>
+        <summary>Class Etiquette</summary>
         <p>Please silence notifications and keep your microphone muted when you are not speaking. Respectful, non-disruptive conduct is required at all times.</p>
-      </div>
+      </details>
       
-      <div class="policy-card">
-        <div class="policy-icon">
-          <span class="material-icons">sanitizer</span>
-        </div>
-        <h3>Health & Hygiene</h3>
+      <details>
+        <summary>Health & Hygiene</summary>
         <p>Choose a clear, comfortable practice area and move within your limits. If you are feeling unwell, rest and join another session.</p>
-      </div>
+      </details>
     </div>
   </div>
 </section>
 
 <!-- Private Sessions -->
-<section class="section private-sessions" id="private-session-request">
-  <div class="container">
-    <div class="private-content">
-      <div class="private-text">
-        <h2>Private Sessions</h2>
-        <p>
-          Looking for personalized attention? Friday private sessions are available by appointment from 12:00 PM-6:00 PM
-          with either Arieta or Sommer. Each private session is $120 and tailored to your goals.
-        </p>
-        <button type="button" class="btn btn-primary" (click)="bookPrivateSession()">Book a Private Session</button>
-        <p class="private-session-success" *ngIf="privateSessionSuccess">{{ privateSessionSuccess }}</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- Gift Cards Section -->
 <section class="section gift-section">
   <div class="container">
@@ -676,59 +613,3 @@
     </div>
   </div>
 </section>
-
-<!-- Booking Section -->
-<section class="booking-section section">
-  <div class="container">
-    <div class="booking-content">
-      <div class="booking-info">
-        <h2>Choose the practice that fits your season.</h2>
-        <p>From weekly classes to workshops and private sessions, this schedule brings together the offerings that support regulation, strength, reflection, and steadier connection to the body.</p>
-        <div class="booking-benefits">
-          <div class="benefit-item">
-            <span class="material-icons">event_available</span>
-            <div class="benefit-text">
-              <h4>Classes for real life</h4>
-              <p>Find weekly movement, immersive events, and therapeutic formats in one place.</p>
-            </div>
-          </div>
-          <div class="benefit-item">
-            <span class="material-icons">notifications</span>
-            <div class="benefit-text">
-              <h4>Neuroscience-informed support</h4>
-              <p>Many offerings are shaped by breath, awareness, and a deeper understanding of the nervous system.</p>
-            </div>
-          </div>
-          <div class="benefit-item">
-            <span class="material-icons">calendar_today</span>
-            <div class="benefit-text">
-              <h4>Thoughtful pacing</h4>
-              <p>Choose what feels right for your current season, whether that means challenge, restoration, or one-on-one care.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="booking-actions-card">
-        <h3>Quick Actions</h3>
-        <a routerLink="/schedule" fragment="calendar" class="btn btn-primary">Book a Class</a>
-        <button type="button" class="btn btn-secondary" (click)="bookPrivateSession()">Request a Private Session</button>
-        <a routerLink="/workshops" class="btn btn-secondary">Browse Workshops</a>
-        <a routerLink="/retreats" class="btn btn-secondary">View Retreats</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA Section -->
-<section class="section cta-section">
-  <div class="container">
-    <div class="cta-content">
-      <h2>Ready to Begin Your Practice?</h2>
-      <p>Join us on the mat and discover the transformative power of yoga</p>
-      <div class="cta-buttons">
-        <button type="button" class="btn btn-primary" (click)="signUpNow()">Sign Up Now</button>
-        <a routerLink="/offerings" class="btn btn-secondary">Explore Our Classes</a>
-      </div>
-    </div>
-  </div>
-</section> 

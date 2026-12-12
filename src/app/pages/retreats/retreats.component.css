@@ -66,7 +66,7 @@ h2 {
 
 .featured-retreats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%,350px), 1fr));
   gap: 2.5rem;
 }
 
@@ -168,7 +168,7 @@ h2 {
 
 .features-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%,300px), 1fr));
   gap: 2rem;
 }
 
@@ -212,7 +212,7 @@ h2 {
 
 .retreats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%,450px), 1fr));
   gap: 3rem;
 }
 
@@ -358,7 +358,7 @@ h2 {
 
 .testimonials-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%,350px), 1fr));
   gap: 2rem;
 }
 
@@ -408,7 +408,7 @@ h2 {
 
 .past-retreats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%,300px), 1fr));
   gap: 1.5rem;
 }
 
@@ -660,7 +660,7 @@ h2 {
   }
   
   .past-retreats-grid {
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%,250px), 1fr));
   }
   
   .retreat-actions {

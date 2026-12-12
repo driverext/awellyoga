@@ -1,37 +1,20 @@
 <!-- Page Header -->
 <section class="page-header">
   <div class="container">
-    <h1>Online Yoga &amp; Offerings</h1>
-    <p>Yoga for anyone, anywhere — practices that nurture your body, mind, and spirit</p>
+    <h1>Yoga classes</h1>
+    <p>From gentle movement to a stronger flow, find a pace that works for you.</p>
   </div>
 </section>
 
-<!-- Introduction Section -->
-<section class="section intro-section">
-  <div class="container">
-    <div class="intro-content">
-      <h2>Find Your Practice</h2>
-      <p>A-WELL Yoga offers online yoga, therapeutic formats, private sessions, workshops, and retreats designed to meet you where you are. Whether you are brand new to yoga or looking for a more restorative, nervous-system-aware approach, there is room for you here.</p>
-      <p>Join live Hatha Yoga on Zoom on Sundays October–January at 11 a.m. EST (UTC−5), $15 USD / €12 EUR per class. Prenatal Yoga meets in person in Pristina, Kosovo, on Sundays at 3 p.m. local time: €20 drop-in or €60 for one month (4 sessions). Explore the class styles below and check the current schedule for available offerings that fit your body and goals.</p>
-    </div>
-  </div>
-</section>
-
-<!-- Class Filters (optional for future expansion) -->
-<section class="section filter-section">
-  <div class="container">
-    <div class="filters">
-      <div class="filter-info">
-        <p>Live Hatha Yoga meets on Zoom on Sundays October–January at 11 a.m. EST (UTC−5), $15 USD / €12 EUR per class. Explore the current schedule, or visit the NeuroYoga program for therapeutic support.</p>
-        <a routerLink="/schedule" fragment="sunday-yoga" class="btn btn-primary">View the Live Class Schedule</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Classes Grid -->
 <section class="section classes-section">
   <div class="container">
+    <div class="classes-intro">
+      <div>
+        <h2>Find your practice</h2>
+        <p>Join Sunday Hatha Yoga on Zoom or Prenatal Yoga in Pristina. Explore the styles below and check the schedule for current availability.</p>
+      </div>
+      <a routerLink="/schedule" class="btn btn-primary">Class times &amp; prices →</a>
+    </div>
     <div class="classes-grid">
       <div class="class-card" *ngFor="let class of classes" [id]="class.id">
         <div class="class-image">

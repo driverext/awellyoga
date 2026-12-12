@@ -2,26 +2,34 @@
 <section class="page-header">
   <div class="container">
     <h1>Workshops</h1>
-    <p>Special events and transformational experiences.</p>
+    <p>Join us for workshops on Zoom and in person. Dates and formats will be listed here as they’re confirmed.</p>
   </div>
 </section>
 
 <section class="section intro-section">
   <div class="container">
+    <aside class="series container" id="masterclass">
+      <div>
+        <span class="studio-label">New · January 2027</span>
+        <h2>Monthly masterclass</h2>
+        <p>We’re introducing one masterclass each month, starting in January. We’ll share the first topic, date and registration details here once confirmed.</p>
+      </div>
+      <a class="btn btn-primary" href="mailto:info@awellyoga.com?subject=Monthly%20masterclass">Ask about the series</a>
+    </aside>
     <section aria-labelledby="upcoming-workshops-heading">
       <h2 id="upcoming-workshops-heading">Upcoming Workshops</h2>
-      <p *ngIf="!upcomingWorkshops.length">More workshops are coming soon.</p>
+      <p *ngIf="!upcomingWorkshops.length">No workshop dates are confirmed right now.</p>
       <div class="workshops-grid">
         <ng-container *ngFor="let workshop of upcomingWorkshops" [ngTemplateOutlet]="workshopCard" [ngTemplateOutletContext]="{ workshop: workshop, previous: false }"></ng-container>
       </div>
     </section>
 
-    <section *ngIf="previousWorkshops.length" class="previous-workshops" aria-labelledby="previous-workshops-heading">
-      <h2 id="previous-workshops-heading">Previous Workshops</h2>
+    <details *ngIf="previousWorkshops.length" class="previous-workshops">
+      <summary>Browse past workshops</summary>
       <div class="workshops-grid">
         <ng-container *ngFor="let workshop of previousWorkshops" [ngTemplateOutlet]="workshopCard" [ngTemplateOutletContext]="{ workshop: workshop, previous: true }"></ng-container>
       </div>
-    </section>
+    </details>
 
     <ng-template #workshopCard let-workshop="workshop" let-previous="previous">
       <article class="workshop-card" [class.workshop-card-previous]="previous">
@@ -40,7 +48,7 @@
           </div>
 
           <p class="workshop-description">
-            <strong>Description:</strong> {{ workshop.description }}
+            {{ workshop.description }}
           </p>
 
           <div class="workshop-footer">
