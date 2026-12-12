@@ -54,13 +54,6 @@ export class ScheduleComponent implements OnInit, OnDestroy {
   private readonly defaultClassCapacity = 6;
 
   pageTitle = 'Schedule';
-  pageSubtitle = 'Live online yoga, workshops, private sessions, and therapeutic offerings';
-  scheduleHeading = 'Class Schedule';
-  scheduleBody =
-    "Join live yoga online and explore workshops and private-session options. Find movement, breath, and thoughtful guidance wherever you practice.";
-  scheduleButtonLabel = 'View Full Schedule';
-  scheduleButtonUrl = '/schedule#calendar';
-  scheduleNote = 'Hatha Yoga via Zoom: Sundays, October–January, at 11:00 a.m. EST (UTC−5).';
   hathaCurrency: 'USD' | 'EUR' = 'USD';
   scheduleImageUrl =
     'https://images.unsplash.com/photo-1588286840104-8957b019727f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80';
@@ -195,18 +188,23 @@ export class ScheduleComponent implements OnInit, OnDestroy {
     this.subscriptions.unsubscribe();
   }
 
-  previousMonth(): void {
-    this.calendarMonth = new Date(this.calendarMonth.getFullYear(), this.calendarMonth.getMonth() - 1, 1);
+  changeMonth(offset: number): void {
+    this.calendarMonth = new Date(this.calendarMonth.getFullYear(), this.calendarMonth.getMonth() + offset, 1);
     this.buildCalendarDays();
+    const firstEvent = this.calendarDays.find(day => day.inCurrentMonth && day.eventCount > 0);
+    this.selectedDate = firstEvent?.date ?? this.calendarMonth;
   }
 
-  nextMonth(): void {
-    this.calendarMonth = new Date(this.calendarMonth.getFullYear(), this.calendarMonth.getMonth() + 1, 1);
-    this.buildCalendarDays();
+  dayKey(_index: number, day: CalendarDay): string {
+    return day.iso;
   }
 
   selectDate(day: CalendarDay): void {
     this.selectedDate = this.startOfDay(day.date);
+    if (!day.inCurrentMonth) {
+      this.calendarMonth = this.startOfMonth(day.date);
+      this.buildCalendarDays();
+    }
   }
 
   selectedDateEvents(): CmsEvent[] {
@@ -216,14 +214,6 @@ export class ScheduleComponent implements OnInit, OnDestroy {
 
   monthLabel(): string {
     return this.calendarMonth.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
-  }
-
-  selectedDateHeading(): string {
-    return this.selectedDate.toLocaleDateString(undefined, {
-      weekday: 'long',
-      month: 'numeric',
-      day: 'numeric'
-    });
   }
 
   isSelected(day: CalendarDay): boolean {

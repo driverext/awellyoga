@@ -334,3 +334,85 @@ img {
     text-align: center;
   }
 }
+
+/* Shared studio pages */
+html { scroll-padding-top: 6rem; }
+:focus-visible { outline: 3px solid #b0653a; outline-offset: 3px; }
+main { --box-shadow: 0 6px 22px #432d1910; }
+main .section { padding-block: clamp(2.6rem,5vw,5.25rem); }
+main h2 { font-size: clamp(2rem,3.4vw,3.35rem); line-height: 1.08; text-wrap: balance; }
+main :is(h1,h2,h3,h4,p,.btn) { overflow-wrap: anywhere; }
+main .btn { font: 700 .94rem/1.4 Manrope,sans-serif; box-shadow:none; }
+main .btn-primary { background:var(--sage-700); color:white; }
+main .btn-primary:hover { background:#293e33; color:white; }
+main .btn-secondary { border-color:#bba994; }
+main .btn-text { color: #784425; }
+.studio-label {
+  display:block;
+  color: #884d2e;
+  text-transform:uppercase;
+  font-size:.73rem;
+  font-weight:800;
+  letter-spacing:.15em;
+}
+app-schedule { --cover:url('/assets/about/philosophy.jpg'); }
+app-offerings { --cover:url('/assets/classes/restorative-yoga.jpg'); }
+app-workshops { --cover:url('/assets/shared/backgrounds/workshop-bg.jpg'); }
+app-about { --cover:url('/assets/teachers/arieta/arieta-bio.jpg'); }
+app-blog { --cover:url('/assets/home/space-3.jpg'); }
+app-recipes { --cover:url('/assets/recipes/recipe-cucumber-soup.jpg'); }
+app-ytt { --cover:url('/assets/home/studio.jpg'); }
+app-root main :is(app-schedule,app-offerings,app-workshops,app-about,app-blog,app-recipes,app-ytt) .page-header {
+  background:linear-gradient(90deg,#293e34 33%,#293e34e8 48%,#293e3400 80%),
+    var(--cover) right 49% / 62% auto no-repeat, #293e34;
+  text-align:left;
+  padding:clamp(2.5rem,4vw,4.5rem) 0;
+}
+app-root main .page-header .container h1 {
+  font-size:clamp(2.8rem,5.1vw,5rem);
+  line-height:1.04;
+  margin:0 0 .7rem;
+  max-width:60%;
+  color:#fffaf2;
+}
+app-root main .page-header .container p {
+  margin:0;
+  font-size:1.06rem;
+  max-width:min(46%,34rem);
+  color:#fffaf2;
+}
+.jump-links { display:flex; flex-wrap:wrap; gap:.5rem 1.4rem; margin-top:1.35rem; }
+.jump-links a { color:white; padding:.45rem 0; border-bottom:1px solid #dac1a0; font-size:.9rem; }
+.jump-links a:hover { color:#f7d6ae; }
+.container.series {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:clamp(1.6rem,4vw,3.5rem);
+  width:min(1200px,100% - 2.5rem);
+  background:#f0e4d5;
+  gap:2rem;
+  border-radius:1.1rem;
+}
+.series h2 { margin:.6rem 0; }
+.series p { max-width:38rem; margin:0; }
+.series .btn { flex-shrink:0; }
+main :is(.class-card,.recipe-card,.post-card,.workshop-card,.team-card,.retreat-card,.featured-post) {
+  border:1px solid var(--sand-200);
+  border-radius:16px;
+  box-shadow:none;
+}
+@media(max-width:850px) {
+  .container.series { align-items:start; flex-direction:column; gap:1rem; }
+  app-root main :is(app-schedule,app-offerings,app-workshops,app-about,app-blog,app-recipes,app-ytt) .page-header {
+    background:linear-gradient(90deg,#20372df7,#20372d99),var(--cover) center / cover,#293e34;
+  }
+  app-root main .page-header .container :is(h1,p) { max-width:100%; }
+  .jump-links { gap:.45rem 1rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  .btn, main img { transition:none; }
+}
+app-root main .page-header .container { text-align:left; }
+app-root main app-about .page-header { background-position: center, right 28%; }

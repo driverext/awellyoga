@@ -1,23 +1,30 @@
 <header>
   <div class="container">
-    <nav>
+    <nav (keydown.escape)="closeMenu(); toggle.focus()">
       <div class="logo">
         <a routerLink="/" (click)="closeMenu()">
+          <svg aria-hidden="true" viewBox="0 0 48 40" width="42" height="36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+            <path d="M24 35Q6 19 24 3Q42 19 24 35ZM24 35Q7 34 3 14Q10 14 16 19M24 35Q41 34 45 14Q38 14 32 19M4 33Q12 37 24 35Q36 37 44 33"/>
+          </svg>
           <h1>A - WELL YOGA</h1>
         </a>
       </div>
-      <div class="menu-toggle" (click)="toggleMenu()">
-        <span class="material-icons">{{ menuOpen ? 'close' : 'menu' }}</span>
-    </div>
-      <ul class="nav-links" [class.active]="menuOpen">
+      <button #toggle type="button" class="menu-toggle" (click)="toggleMenu()"
+              aria-controls="site-menu" [attr.aria-expanded]="menuOpen"
+              [attr.aria-label]="menuOpen ? 'Close menu' : 'Open menu'">
+        <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path [attr.d]="menuOpen ? 'M5 5L19 19M5 19L19 5' : 'M2 6H22M2 12H22M2 18H22'"/>
+        </svg>
+      </button>
+      <ul id="site-menu" class="nav-links" [class.active]="menuOpen">
         <li><a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About</a></li>
         <li><a routerLink="/offerings" routerLinkActive="active" (click)="closeMenu()">Classes</a></li>
-        <li><a routerLink="/schedule" routerLinkActive="active" (click)="closeMenu()">Schedule</a></li>
-        <li><a routerLink="/ytt" routerLinkActive="active" (click)="closeMenu()">YTT</a></li>
+        <li><a routerLink="/ytt" routerLinkActive="active" (click)="closeMenu()">Training</a></li>
         <li><a routerLink="/workshops" routerLinkActive="active" (click)="closeMenu()">Workshops</a></li>
         <li><a routerLink="/retreats" routerLinkActive="active" (click)="closeMenu()">Retreats</a></li>
         <li><a routerLink="/recipes" routerLinkActive="active" (click)="closeMenu()">Recipes</a></li>
         <li><a routerLink="/blog" routerLinkActive="active" (click)="closeMenu()">Blog</a></li>
+        <li><a routerLink="/schedule" routerLinkActive="active" (click)="closeMenu()">View schedule</a></li>
       </ul>
     </nav>
   </div>
@@ -33,11 +40,6 @@
       <div class="footer-section">
         <h3>A - WELL YOGA</h3>
         <p>Find peace, strength, and balance in our welcoming yoga community.</p>
-        <div class="social-icons">
-          <a href="#" aria-label="Facebook"><span class="material-icons">facebook</span></a>
-          <a href="#" aria-label="Instagram"><span class="material-icons">photo_camera</span></a>
-          <a href="#" aria-label="YouTube"><span class="material-icons">play_circle</span></a>
-        </div>
       </div>
       
       <div class="footer-section">
@@ -55,14 +57,14 @@
         <h3>Contact Us</h3>
         <address>
           <p><span class="material-icons">videocam</span> Live yoga online via Zoom</p>
-          <p><span class="material-icons">phone</span> {{ contact.phoneDisplay }}</p>
-          <p><span class="material-icons">email</span> {{ contact.email }}</p>
+          <p><span class="material-icons">phone</span> <a [href]="contact.phoneHref">{{ contact.phoneDisplay }}</a></p>
+          <p><span class="material-icons">email</span> <a [href]="'mailto:' + contact.email">{{ contact.email }}</a></p>
         </address>
       </div>
     </div>
     
     <div class="footer-bottom">
-      <p>&copy; 2024 A - WELL YOGA. All rights reserved.</p>
+      <p>&copy; {{ year }} A-WELL YOGA. All rights reserved.</p>
     </div>
   </div>
 </footer>

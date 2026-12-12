@@ -1,45 +1,9 @@
-/* Page Header (reusing style from other pages) */
-.page-header {
-  background-color: var(--primary-green);
-  color: var(--text-light);
-  padding: 5rem 0;
-  text-align: center;
-}
-
-.page-header h1 {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-  color: white;
-}
-
-.page-header p {
-  font-size: 1.2rem;
-  max-width: 600px;
-  margin: 0 auto;
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.ytt-coming-soon-wrap {
-  position: relative;
-}
-
-.ytt-coming-soon-blur {
-  filter: blur(5px);
-  pointer-events: none;
-  user-select: none;
-}
-
+.ytt-coming-soon-blur { display: none; }
 .ytt-coming-soon-overlay {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 5.5rem 1.25rem 2rem;
-  background: rgba(24, 30, 22, 0.3);
-  z-index: 90;
+  display:flex;
+  justify-content:center;
+  padding:clamp(2rem,6vw,5rem) 1.25rem;
 }
-
 .ytt-coming-soon-card {
   background: rgba(255, 255, 255, 0.94);
   border: 1px solid #d7ccb5;

@@ -1,65 +1,5 @@
-/* Page Header (reusing style from about page) */
-.page-header {
-  background-color: var(--primary-green);
-  color: var(--text-light);
-  padding: 5rem 0;
-  text-align: center;
-}
-
-.page-header h1 {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-  color: white;
-}
-
-.page-header p {
-  font-size: 1.2rem;
-  max-width: 600px;
-  margin: 0 auto;
-  color: rgba(255, 255, 255, 0.9);
-}
-
-/* Introduction Section */
-.intro-section {
-  background-color: white;
-}
-
-.intro-content {
-  max-width: 800px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.intro-content h2 {
-  color: var(--primary-green);
-  margin-bottom: 1.5rem;
-}
-
-.intro-content p {
-  margin-bottom: 1rem;
-  line-height: 1.8;
-}
-
-/* Filter Section */
-.filter-section {
-  background-color: var(--light-green);
-  padding: 1.5rem 0;
-}
-
-.filter-info {
-  text-align: center;
-}
-
-.filter-info p {
-  font-size: 1.1rem;
-  margin-bottom: 0;
-}
-
-.filter-info a {
-  font-weight: 600;
-}
-
-/* Classes Grid */
+.classes-intro { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:2.25rem; }
+.classes-intro p { max-width:42rem; margin:0; }
 .classes-section {
   background-color: white;
   padding-top: var(--spacing-lg);
@@ -258,7 +198,7 @@
 
 .faq-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%,400px), 1fr));
   gap: 2rem;
 }
 
@@ -323,7 +263,7 @@
   }
   
   .classes-grid {
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%,300px), 1fr));
   }
   
   .faq-grid {

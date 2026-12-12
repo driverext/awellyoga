@@ -15,9 +15,27 @@ nav {
   padding: 1rem 0;
 }
 
+.logo a {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  color: var(--clay-600);
+  white-space: nowrap;
+}
+
+.nav-links li:last-child a {
+  background: var(--sage-700);
+  color: white;
+  border-radius: 2rem;
+  padding: .65rem 1.55rem;
+  justify-content: center;
+}
+
+.nav-links li:last-child a:hover { background: var(--ink-700); }
+
 .logo h1 {
   margin-bottom: 0;
-  font-size: 1.65rem;
+  font-size: clamp(1.1rem, 2vw, 1.55rem);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--primary-green);
@@ -27,7 +45,7 @@ nav {
   display: flex;
   flex-wrap: wrap;
   list-style: none;
-  gap: 1.35rem;
+  gap: clamp(1rem, 2.2vw, 2rem);
   margin: 0;
 }
 
@@ -35,8 +53,8 @@ nav {
   display: inline-flex;
   align-items: center;
   min-height: 40px;
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 0.91rem;
+  font-weight: 600;
   color: var(--text-medium);
 }
 
@@ -63,7 +81,7 @@ main {
 
 footer {
   background:
-    linear-gradient(135deg, #261915 0%, #50382c 100%);
+    #233b31;
   color: var(--text-light);
   padding: 4.5rem 0 1.25rem;
 }
@@ -145,14 +163,16 @@ address p {
   color: rgba(255, 245, 236, 0.7);
 }
 
-@media (max-width: 992px) {
+@media (max-width: 1120px) {
   .menu-toggle {
     display: inline-flex;
   }
 
   .nav-links {
-    position: fixed;
-    top: 72px;
+    position: absolute;
+    visibility: hidden;
+    flex-wrap: nowrap;
+    top: 100%;
     left: 1rem;
     right: 1rem;
     flex-direction: column;
@@ -169,7 +189,9 @@ address p {
   }
 
   .nav-links.active {
-    max-height: 520px;
+    visibility: visible;
+    max-height: calc(100dvh - 90px);
+    overflow-y: auto;
     opacity: 1;
     padding: 1rem;
   }

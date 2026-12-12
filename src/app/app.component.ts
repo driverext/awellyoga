@@ -13,6 +13,7 @@ import { STUDIO_CONTACT } from './config/site-constants';
 })
 export class AppComponent implements OnInit, OnDestroy {
   title = 'A - WELL YOGA';
+  readonly year = new Date().getFullYear();
   readonly contact = STUDIO_CONTACT;
   menuOpen = false;
   private routerSubscription?: Subscription;
