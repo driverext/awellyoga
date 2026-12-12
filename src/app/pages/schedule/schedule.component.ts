@@ -195,6 +195,10 @@ export class ScheduleComponent implements OnInit, OnDestroy {
     this.selectedDate = firstEvent?.date ?? this.calendarMonth;
   }
 
+  dayKey(_index: number, day: CalendarDay): string {
+    return day.iso;
+  }
+
   selectDate(day: CalendarDay): void {
     this.selectedDate = this.startOfDay(day.date);
     if (!day.inCurrentMonth) {

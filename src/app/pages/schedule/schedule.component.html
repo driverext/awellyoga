@@ -102,7 +102,7 @@
           <button
             type="button"
             class="calendar-day"
-            *ngFor="let day of calendarDays"
+            *ngFor="let day of calendarDays; trackBy: dayKey"
             [class.outside-month]="!day.inCurrentMonth"
             [class.selected]="isSelected(day)"
             [class.has-events]="day.eventCount > 0"
