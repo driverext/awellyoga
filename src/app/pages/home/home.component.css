@@ -85,7 +85,7 @@
     height: 83vw;
     mask-image: linear-gradient(transparent, black 48%);
   }
-  .home-hero h1 { font-size: 11.5vw; }
+  .home-hero h1 { font-size: clamp(2.25rem, 1.75rem + 4.5vw, 4rem); overflow-wrap: anywhere; }
   .home-hero p { font-size: 1rem; margin: 1rem 0 1.5rem; }
   .hero-actions { gap: .5rem; }
   .hero-actions a { padding: .7rem; font-size: .82rem; flex: auto; min-height: 46px; }
